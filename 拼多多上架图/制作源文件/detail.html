@@ -1,0 +1,145 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="pdd.css">
+<style>
+.det{padding:70px 44px 64px}
+.hd{text-align:center;margin-bottom:40px}
+.hd .k{display:inline-block;font-size:24px;font-weight:700;color:var(--g);background:var(--gt);border-radius:30px;padding:6px 20px}
+.hd h2{font-size:56px;font-weight:900;margin-top:16px;line-height:1.25}
+.hd p{font-size:27px;color:var(--tx2);margin-top:10px}
+.card{background:#fff;border-radius:26px;padding:30px;box-shadow:0 14px 36px rgba(16,60,32,.09)}
+.cap{font-size:28px;font-weight:800;margin:24px 0 14px;display:flex;align-items:center;gap:14px}
+.cap b{width:50px;height:50px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;flex:none}
+.cap span{font-size:22px;color:var(--tx2);font-weight:400;margin-left:auto}
+.shot{display:block;width:100%;border-radius:14px;border:1.5px solid #E1E9E4}
+.crop{overflow:hidden;border-radius:14px;border:1.5px solid #E1E9E4}
+.crop img{display:block;width:100%}
+.pair{display:flex;gap:14px;align-items:center}
+.pair>*{flex:1;min-width:0}
+.pair .ar{flex:none;width:0;height:0;border-left:16px solid var(--g);border-top:13px solid transparent;border-bottom:13px solid transparent}
+/* d1 */
+#d1{padding:60px 44px 0;height:1060px}
+#d1 .logos{font-size:26px;color:#E3FBEA}
+#d1 .logos img{width:46px;height:46px}
+#d1 .t1{font-size:44px;font-weight:700;color:#D8F5E2;margin-top:60px}
+#d1 .num{font-size:150px;margin-top:16px;white-space:nowrap}
+#d1 .num small{font-size:64px;font-weight:800;margin-left:8px;letter-spacing:0}
+#d1 .t2{font-size:44px;font-weight:900;color:#FFE27A;margin-top:24px}
+#d1 .chips{display:flex;gap:12px;margin-top:30px}
+#d1 .chip{font-size:24px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);padding:9px 18px}
+#d1 .win{position:absolute;left:44px;right:44px;bottom:-30px}
+#d1 .win .c{height:330px;overflow:hidden}
+/* d2 */
+.vs{display:flex;gap:18px}
+.vs>div{flex:1;border-radius:24px;padding:30px 26px}
+.vs .old{background:#F4F4F5}
+.vs .new{background:linear-gradient(160deg,#0F7A38,#189B4A);color:#fff}
+.vs .t{font-size:32px;font-weight:900;margin-bottom:20px}
+.vs .old .t{color:#71717A}
+.vs li{list-style:none;font-size:25px;line-height:1.5;padding:10px 0;border-top:1.5px dashed rgba(0,0,0,.1)}
+.vs .new li{border-top-color:rgba(255,255,255,.25)}
+.vs li:first-child{border-top:0}
+.vs .old li{color:#8A8A92;text-decoration:line-through}
+.vs .new li b{color:#FFE27A}
+.vs .new .sum{margin-top:24px;background:rgba(255,255,255,.15);border-radius:16px;padding:16px;font-size:24px;line-height:1.5}
+/* d3 */
+.qbig{background:linear-gradient(120deg,#0F7A38,#189B4A);color:#fff;border-radius:26px;padding:34px 30px;display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:24px}
+.qbig .big{font-size:90px;white-space:nowrap}
+.qbig .big small{font-size:46px;font-weight:800;letter-spacing:0;margin-left:6px}
+.qbig .r{white-space:nowrap;font-size:24px;color:#DDF5E6;text-align:right;line-height:1.5}
+.qbig .r b{color:#FFE27A;font-size:32px}
+.mods{display:flex;gap:14px;margin:6px 0 4px}
+.mods div{flex:1;border-radius:14px;padding:12px 16px;font-size:22px;font-weight:800;white-space:nowrap}
+.mods .a{background:var(--bt);color:#2A44C8}.mods .b{background:#F1EEFF;color:#5A3FC0}
+.tip{margin-top:22px;background:var(--gt);border-radius:18px;padding:20px 24px;font-size:24px;line-height:1.55;color:#0F5F2E}
+.warn{margin-top:18px;background:#FDF3E7;border-radius:18px;padding:18px 24px;font-size:23px;line-height:1.55;color:#92400E}
+.bad{margin-top:16px;background:#FDECEC;color:#B91C1C;border-radius:14px;padding:14px 20px;font-size:24px;font-weight:700}
+/* d5 */
+.auto4{display:flex;gap:12px;margin-top:22px}
+.auto4 div{flex:1;background:#fff;border-radius:18px;padding:18px 8px;text-align:center;font-size:24px;font-weight:800;box-shadow:0 10px 26px rgba(16,60,32,.08)}
+.auto4 i{display:block;font-style:normal;width:44px;height:44px;border-radius:50%;background:var(--g);color:#fff;margin:0 auto 10px;line-height:44px;font-size:22px}
+/* d8 */
+.notice li{list-style:none;display:flex;gap:16px;font-size:25px;line-height:1.55;padding:16px 0;border-top:1.5px solid #E3ECE6}
+.notice li:first-child{border-top:0}
+.notice li i{flex:none;font-style:normal;width:36px;height:36px;border-radius:50%;background:var(--gt);color:var(--g);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:20px;margin-top:4px}
+.notice b{color:var(--gd)}
+.small{font-size:20px;color:#8A978F;line-height:1.6;margin-top:26px;text-align:center}
+</style></head><body>
+
+<div class="pg det green-bg" id="d1">
+  <div class="logos"><img src="img/logo.png">润物AI<span class="x">×</span><img src="img/dsh.svg">DeepSeek Harness</div>
+  <div class="t1">DeepSeek Harness 一键配置</div>
+  <div class="num big">6000万<small>token</small></div>
+  <div class="t2">填码即用 · 其余全部自动完成</div>
+  <div class="chips"><span class="chip">✓ 自动安装客户端</span><span class="chip">✓ 自动写配置</span><span class="chip">✓ 3 步上手</span></div>
+  <div class="win"><div class="c"><img src="img/n_t04_done.png"></div></div>
+</div>
+
+<div class="pg det soft-bg" id="d2">
+  <div class="hd"><span class="k">为什么选它</span><h2>不用再折腾配置</h2><p>以前要自己做的事，工具一次全包</p></div>
+  <div class="vs">
+    <div class="old"><div class="t">自己配置</div><ul><li>注册账号、设密码</li><li>找接口地址</li><li>生成 API 密钥</li><li>下载安装客户端</li><li>手动改配置文件</li><li>一个一个填模型</li></ul></div>
+    <div class="new"><div class="t">用配置工具</div><ul><li>粘贴<b>兑换码</b></li><li>填<b>手机号</b></li><li>点「开始配置」</li></ul><div class="sum">注册、安装、密钥、配置、模型<br>全部自动完成，首次约 3～5 分钟</div></div>
+  </div>
+</div>
+
+<div class="pg det soft-bg" id="d3">
+  <div class="hd"><span class="k">套餐内容</span><h2>买到的是什么</h2></div>
+  <div class="qbig"><div class="big">6000万<small>token</small></div><div class="r">有效期 <b>1 个月</b><br>到账即可使用</div></div>
+  <div class="card"><table class="tbl">
+    <tr><td>可用模型</td><td><div class="mods"><div class="a mono">deepseek-v4.1-flash-1017</div></div><div class="mods"><div class="b mono">glm-5.3-flash</div></div></td></tr>
+    <tr><td>适用客户端</td><td><b>DeepSeek Harness</b>（没装会自动下载安装）</td></tr>
+    <tr><td>支持系统</td><td>Windows 10 / Windows 11</td></tr>
+    <tr><td>发货内容</td><td>兑换码 + 配置工具下载链接</td></tr>
+    <tr><td>用完怎么办</td><td>下单<b>纯 token 套餐</b>，打开工具粘贴新兑换码，几秒到账</td></tr>
+  </table></div>
+  <div class="tip">额度以工具首页和网站显示的余额为准，每次调用的用量都能查到。</div>
+</div>
+
+<div class="pg det soft-bg" id="d4">
+  <div class="hd"><span class="k">使用方法</span><h2>3 步上手</h2><p>照着做，小白也能一次成功</p></div>
+  <div class="cap"><b>1</b>解压压缩包<span>右键 →「全部解压缩」→「提取」</span></div>
+  <div class="pair"><img class="shot" src="img/w01_ctx.png"><i class="ar"></i><img class="shot" src="img/w02_extract.png"></div>
+  <div class="bad">✕ 不要在压缩包里直接双击打开</div>
+  <div class="cap"><b>2</b>打开配置工具<span>蓝色提示：更多信息 → 仍要运行</span></div>
+  <div class="pair"><img class="shot" src="img/w04_smart.png"><i class="ar"></i><img class="shot" src="img/w05_run.png"></div>
+  <div class="cap"><b>3</b>填写并开始<span>粘贴兑换码，填手机号</span></div>
+  <div class="crop" style="height:270px"><img src="img/n_t01_p1.png"></div>
+  <div class="tip"><b>账号 = 手机号，密码 = 手机号后 8 位</b></div>
+</div>
+
+<div class="pg det soft-bg" id="d5">
+  <div class="hd"><span class="k">全自动</span><h2>剩下的交给工具</h2><p>不要关闭窗口，等进度走完就好</p></div>
+  <div class="crop" style="height:330px"><img src="img/n_t03_progress.png"></div>
+  <div class="auto4"><div><i>1</i>注册账号</div><div><i>2</i>兑换额度</div><div><i>3</i>安装 DSH</div><div><i>4</i>写入配置</div></div>
+  <div class="cap" style="margin-top:40px"><b>✓</b>配置完成，点「打开 DSH」</div>
+  <div class="crop" style="height:340px"><img src="img/n_t04_done.png"></div>
+</div>
+
+<div class="pg det soft-bg" id="d6">
+  <div class="hd"><span class="k">用得明白</span><h2>余额用量 随时查</h2><p>每一次调用都有记录</p></div>
+  <div class="cap"><b>1</b>打开工具，首页就是余额</div>
+  <div class="crop" style="height:400px"><img src="img/n_o01_home.png"></div>
+  <div class="cap"><b>2</b>点「查看用量」，看调用明细</div>
+  <img class="shot" src="img/b_logs.png">
+  <div class="tip">网站登录：用户名填手机号，密码为手机号后 8 位。</div>
+</div>
+
+<div class="pg det soft-bg" id="d7">
+  <div class="hd"><span class="k">续费</span><h2>用完续上 几秒到账</h2><p>下单纯 token 套餐，不用重新配置</p></div>
+  <div class="pair"><div class="crop" style="height:420px"><img src="img/o02_code.png"></div><i class="ar"></i><div class="crop" style="height:420px"><img src="img/o03_done.png"></div></div>
+  <div class="auto4"><div><i>1</i>打开工具</div><div><i>2</i>粘贴兑换码</div><div><i>3</i>点「兑换」</div></div>
+  <div class="tip">续费时不用关闭 DSH，也不会改动客户端配置，正在进行的对话不受影响。</div>
+</div>
+
+<div class="pg det soft-bg" id="d8">
+  <div class="hd"><span class="k">购买须知</span><h2>下单前请看</h2></div>
+  <div class="card"><ul class="notice">
+    <li><i>1</i><div>本商品为<b>虚拟商品</b>，发货内容为兑换码和配置工具下载链接。</div></li>
+    <li><i>2</i><div>仅支持 <b>Windows 10 / 11</b> 电脑，暂不支持苹果电脑和手机。</div></li>
+    <li><i>3</i><div>内含 <b>6000万 token</b>，可用模型 deepseek-v4.1-flash-1017、glm-5.3-flash，<b>有效期 1 个月</b>。</div></li>
+    <li><i>4</i><div>兑换码等同于额度，请勿发给他人。</div></li>
+    <li><i>5</i><div>额度用完后，可下单<b>纯 token 套餐</b>续费。</div></li>
+    <li><i>6</i><div>遇到问题：工具右上角点<b>「遇到问题？联系客服」</b>，或在拼多多联系店铺客服。</div></li>
+  </ul></div>
+  <div class="small">DeepSeek Harness 为第三方客户端软件，本商品提供的是润物AI 模型额度与一键配置服务。</div>
+</div>
+</body></html>

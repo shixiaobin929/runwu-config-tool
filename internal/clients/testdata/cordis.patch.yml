@@ -1,0 +1,109 @@
+# Your patch layer for this dsh profile, applied after every bundle layer:
+# a top-level YAML array of loader patch entries (id-targeted config
+# overrides, disables, and insert lists; `!!js` expressions allowed).
+- config:
+    completion: skipped
+    developerTools: false
+    process: standard
+    purpose: null
+    step: done
+    usage: compact
+    version: 1
+  id: ui-settings-account
+  name: '@deepseek-ai/dsh-client-ui-settings-account'
+- config:
+    performanceUsage: compact
+    transcriptView: standard
+  id: ui-chat
+  name: '@deepseek-ai/dsh-client-ui-chat'
+- config:
+    enabled: false
+  id: ui-settings
+  name: '@deepseek-ai/dsh-client-ui-settings'
+- config:
+    providers:
+      myapi:
+        api: openai-completions
+        apiKeyEnv: MYAPI_API_KEY
+        baseURL: https://www.runwuai.com/v1
+        models:
+          - id: deepseek-v4.1-flash-1017
+            input:
+              - text
+              - image
+            name: deepseek-v4.1-flash-1017
+          - id: glm-5.3-flash
+            input:
+              - text
+              - image
+            name: glm-5.3-flash
+      runwu:
+        apiKeyEnv: RUNWU_API_KEY
+        api: openai-completions
+        baseURL: https://www.runwuai.com/v1
+        models:
+          - id: deepseek-v4.1-flash-1017
+            name: deepseek-v4.1-flash-1017
+            input:
+              - text
+          - id: glm-5.3-flash
+            name: glm-5.3-flash
+            input:
+              - text
+        displayName: 润物AI
+  id: llm-pi-ai
+  name: '@deepseek-ai/dsh-llm-pi-ai'
+- config:
+    provider: runwu
+    model: glm-5.3-flash
+  id: agent-default-model
+  name: '@deepseek-ai/dsh-agent-default-model'
+- config:
+    openaiCompatBaseURL: https://tokease.cn/v1
+    openaiCompatEditModel: doubao-seedream-5-0-flash
+    openaiCompatExtraBody:
+      watermark: false
+    openaiCompatLabel: 词易·豆包Seedream
+    openaiCompatModel: doubao-seedream-5-0-flash
+    openaiCompatSizes:
+      "1:1":
+        2K: 2048x2048
+      "2:3":
+        2K: 1664x2496
+      "3:2":
+        2K: 2496x1664
+      "3:4":
+        2K: 1728x2304
+      "4:3":
+        2K: 2304x1728
+      "4:5":
+        2K: 1824x2280
+      "5:4":
+        2K: 2280x1824
+      "9:16":
+        2K: 1440x2560
+      "16:9":
+        2K: 2560x1440
+      "21:9":
+        2K: 3024x1296
+    provider: openai-compat
+  id: image-gen
+  name: dsh-image-gen
+- config:
+    baseURL: https://tokease.cn/
+    models:
+      - contextWindow: 1048576
+        id: deepseek-v4.1-flash-1017
+        inputModalities:
+          - text
+          - image
+        name: deepseek-v4.1-flash-1017
+        systemPromptUpdate: in-history
+        toolUpdate: addition-only
+  id: llm-deepseek
+  name: '@deepseek-ai/dsh-llm-deepseek-api-key'
+- config:
+    apiKeyEnv: DEEPSEEK_API_KEY
+    baseURL: https://api.deepseek.com/anthropic/v1
+  id: web-search-deepseek
+  name: '@deepseek-ai/dsh-web-search-deepseek'

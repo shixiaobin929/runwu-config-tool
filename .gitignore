@@ -1,0 +1,13 @@
+build/bin
+node_modules
+frontend/dist
+dist/
+*.log
+*.exe
+*.dll
+*.so
+*.dylib
+.DS_Store
+*.swp
+*.swo
+*~

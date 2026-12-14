@@ -1,0 +1,113 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="pdd.css">
+<style>
+/* M1 */
+#m1 .logos{position:absolute;left:48px;top:44px;font-size:26px;color:#E3FBEA}
+#m1 .logos img{width:46px;height:46px}
+#m1 .t1{position:absolute;left:48px;top:128px;font-size:42px;font-weight:700;color:#D8F5E2}
+#m1 .num{position:absolute;left:40px;top:180px;font-size:168px;white-space:nowrap;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.18)}
+#m1 .num small{font-size:64px;font-weight:800;margin-left:6px;letter-spacing:0}
+#m1 .t2{position:absolute;left:48px;top:372px;font-size:46px;font-weight:900;color:#FFE27A}
+#m1 .chips{position:absolute;left:48px;top:470px;display:flex;flex-direction:column;gap:14px}
+#m1 .chip{font-size:25px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);padding:9px 20px 9px 12px}
+#m1 .chip i{font-style:normal;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--g);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900}
+#m1 .win{position:absolute;left:380px;top:470px;width:470px;transform:rotate(-4deg)}
+#m1 .win .crop{height:300px;overflow:hidden}
+#m1 .badge{position:absolute;right:30px;top:40px;width:150px;height:150px;border-radius:50%;background:#FFD23F;color:#7A3E00;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(10deg);box-shadow:0 12px 30px rgba(0,0,0,.25)}
+#m1 .badge b{font-size:40px;font-weight:900;line-height:1}
+#m1 .badge span{font-size:21px;font-weight:700;margin-top:6px}
+/* 通用标题 */
+.mh{position:absolute;left:0;right:0;top:46px;text-align:center}
+.mh .k{display:inline-block;font-size:22px;font-weight:700;color:var(--g);background:var(--gt);border-radius:30px;padding:6px 18px}
+.mh h2{font-size:58px;font-weight:900;margin-top:14px;color:var(--ink)}
+.mh p{font-size:26px;color:var(--tx2);margin-top:8px}
+/* M2 */
+#m2 .steps{position:absolute;left:40px;right:40px;top:250px;display:flex;gap:18px}
+#m2 .st{flex:1;background:#fff;border-radius:22px;padding:22px 18px 24px;box-shadow:0 14px 34px rgba(16,60,32,.1);text-align:center}
+#m2 .st b{display:inline-flex;width:56px;height:56px;border-radius:50%;background:var(--g);color:#fff;font-size:30px;align-items:center;justify-content:center}
+#m2 .st .n{font-size:36px;font-weight:900;margin-top:12px}
+#m2 .st .d{font-size:21px;color:var(--tx2);margin-top:6px;line-height:1.4;height:60px}
+#m2 .st .im{margin-top:14px;height:180px;border-radius:12px;overflow:hidden;border:1.5px solid #E3ECE6}
+#m2 .st .im img{width:100%;display:block}
+#m2 .bar{position:absolute;left:40px;right:40px;bottom:44px;background:var(--ink);color:#fff;border-radius:20px;padding:22px 28px;font-size:28px;font-weight:700;text-align:center}
+#m2 .bar em{font-style:normal;color:#FFE27A}
+/* M3 */
+#m3 .card{position:absolute;left:44px;right:44px;background:#fff;border-radius:24px;box-shadow:0 14px 34px rgba(16,60,32,.1)}
+#m3 .q{top:246px;height:170px;display:flex;align-items:center;padding:0 40px;gap:30px;background:linear-gradient(120deg,#0F7A38,#189B4A);color:#fff}
+#m3 .q .big{font-size:96px;white-space:nowrap}
+#m3 .q .big small{font-size:44px;font-weight:800;letter-spacing:0;margin-left:4px}
+#m3 .q .r{white-space:nowrap;font-size:26px;line-height:1.6;color:#DDF5E6}
+#m3 .q .r b{color:#FFE27A;font-size:30px}
+#m3 .mods{top:436px;padding:26px 34px}
+#m3 .mods .h{font-size:24px;color:var(--tx2);font-weight:700}
+#m3 .mrow{display:flex;gap:16px;margin-top:14px}
+#m3 .m{flex:1;border-radius:16px;padding:16px 18px;font-size:21px;white-space:nowrap;font-weight:800}
+#m3 .m small{display:block;font-size:19px;font-weight:400;color:var(--tx2);margin-top:4px}
+#m3 .m.a{background:var(--bt);color:#2A44C8}
+#m3 .m.b{background:#F1EEFF;color:#5A3FC0}
+#m3 .foot{position:absolute;left:44px;right:44px;bottom:36px;display:flex;gap:16px}
+#m3 .foot div{flex:1;background:var(--gt);border-radius:16px;padding:14px 12px;font-size:21px;white-space:nowrap;color:var(--gd);font-weight:700;text-align:center;line-height:1.4}
+#m3 .foot small{display:block;font-size:19px;color:var(--tx2);font-weight:400}
+/* M4 */
+#m4 .win{position:absolute;left:60px;top:240px;width:680px}
+#m4 .win .crop{height:330px;overflow:hidden}
+#m4 .list{position:absolute;left:60px;right:60px;bottom:46px;display:flex;gap:14px}
+#m4 .list div{flex:1;background:#fff;border-radius:16px;padding:16px 10px;text-align:center;font-size:24px;font-weight:800;box-shadow:0 10px 26px rgba(16,60,32,.08)}
+#m4 .list i{display:block;font-style:normal;width:40px;height:40px;border-radius:50%;background:var(--g);color:#fff;margin:0 auto 8px;line-height:40px;font-size:22px}
+/* M5 */
+#m5 .win{position:absolute;left:60px;top:236px;width:680px}
+#m5 .win .crop{height:392px;overflow:hidden}
+#m5 .pts{position:absolute;left:60px;right:60px;bottom:44px;display:flex;gap:14px}
+#m5 .pts div{flex:1;background:#fff;border-radius:16px;padding:16px 14px;font-size:23px;font-weight:800;text-align:center;box-shadow:0 10px 26px rgba(16,60,32,.08);line-height:1.35}
+#m5 .pts small{display:block;font-size:18px;font-weight:400;color:var(--tx2);margin-top:4px}
+</style></head><body>
+
+<!-- M1 首图 -->
+<div class="pg main green-bg" id="m1">
+  <div class="logos"><img src="img/logo.png">润物AI<span class="x">×</span><img src="img/dsh.svg">DeepSeek Harness</div>
+  <div class="badge"><b>一键</b><span>自动配置</span></div>
+  <div class="t1">DeepSeek Harness 专用</div>
+  <div class="num big">6000万<small>token</small></div>
+  <div class="t2">填码即用 · 不用懂技术</div>
+  <div class="chips">
+    <span class="chip"><i>✓</i>自动安装客户端</span>
+    <span class="chip"><i>✓</i>自动写入配置</span>
+    <span class="chip"><i>✓</i>3 步上手</span>
+  </div>
+  <div class="win"><div class="crop"><img src="img/n_t04_done.png"></div></div>
+</div>
+
+<!-- M2 三步 -->
+<div class="pg main soft-bg" id="m2">
+  <div class="mh"><span class="k">小白也能用</span><h2>3 步上手</h2><p>解压 · 打开 · 填码，其余全部自动</p></div>
+  <div class="steps">
+    <div class="st"><b>1</b><div class="n">解压</div><div class="d">右键压缩包<br>「全部解压缩」</div><div class="im"><img src="img/w01_ctx.png"></div></div>
+    <div class="st"><b>2</b><div class="n">打开</div><div class="d">双击配置工具<br>点「仍要运行」</div><div class="im"><img src="img/w05_run.png"></div></div>
+    <div class="st"><b>3</b><div class="n">填码</div><div class="d">粘贴兑换码<br>填手机号</div><div class="im"><img src="img/n_t01_p1.png"></div></div>
+  </div>
+  <div class="bar">点「开始配置」，<em>首次约 3～5 分钟</em>自动完成</div>
+</div>
+
+<!-- M3 额度 -->
+<div class="pg main soft-bg" id="m3">
+  <div class="mh"><span class="k">额度说明</span><h2>内置 6000万 token</h2><p>到账即用，余额随时可查</p></div>
+  <div class="card q"><div class="big">6000万<small>token</small></div><div class="r">有效期 <b>1 个月</b><br>用完可下单<br>纯 token 套餐</div></div>
+  <div class="card mods"><div class="h">可用模型</div>
+    <div class="mrow"><div class="m a mono">deepseek-v4.1-flash-1017<small>DeepSeek</small></div><div class="m b mono">glm-5.3-flash<small>GLM</small></div></div>
+  </div>
+  <div class="foot"><div>Windows 10 / 11<small>支持系统</small></div><div>DeepSeek Harness<small>适用客户端</small></div><div>兑换码发货<small>虚拟商品</small></div></div>
+</div>
+
+<!-- M4 全自动 -->
+<div class="pg main soft-bg" id="m4">
+  <div class="mh"><span class="k">全自动</span><h2>不用懂技术</h2><p>注册、安装、配置，工具全帮你做</p></div>
+  <div class="win"><div class="crop"><img src="img/n_t03_progress.png"></div></div>
+  <div class="list"><div><i>1</i>自动注册</div><div><i>2</i>自动兑换</div><div><i>3</i>自动安装</div><div><i>4</i>自动配置</div></div>
+</div>
+
+<!-- M5 余额透明 -->
+<div class="pg main soft-bg" id="m5">
+  <div class="mh"><span class="k">用得明白</span><h2>余额用量 随时查</h2><p>打开工具就能看到，每次调用都有记录</p></div>
+  <div class="win"><div class="crop"><img src="img/n_o01_home.png"></div></div>
+  <div class="pts"><div>余额实时显示<small>打开工具即可查看</small></div><div>调用明细可查<small>每次用量和费用</small></div><div>续费粘贴即到账<small>不用重新配置</small></div></div>
+</div>
+</body></html>

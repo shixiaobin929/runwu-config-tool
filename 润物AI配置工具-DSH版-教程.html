@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>润物AI配置工具 - DSH版使用教程</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            line-height: 1.8;
+            color: #2c3e50;
+            background: #f8f9fa;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 24px 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            padding: 36px 32px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(46, 204, 113, 0.25);
+            margin-bottom: 24px;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            margin-bottom: 16px;
+            padding: 6px 16px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+        }
+
+        .logo img {
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
+        }
+
+        .logo img.fallback {
+            width: 28px;
+            height: 28px;
+            padding: 4px;
+            background: white;
+            border-radius: 4px;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.25);
+            padding: 3px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        h1 {
+            font-size: 2.2em;
+            margin: 12px 0;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .prep-section {
+            background: white;
+            padding: 24px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid #2ecc71;
+        }
+
+        .prep-title {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #2ecc71;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .prep-title::before {
+            content: "📋";
+            font-size: 1.1em;
+        }
+
+        .prep-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .prep-item {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+
+        .prep-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .prep-item strong {
+            display: block;
+            font-size: 1.1em;
+            margin-bottom: 6px;
+            color: #2c3e50;
+        }
+
+        .prep-item small {
+            color: #6c757d;
+            font-size: 0.9em;
+        }
+
+        .step {
+            background: white;
+            padding: 28px 32px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .step:hover {
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .step-number {
+            position: absolute;
+            top: 24px;
+            left: 32px;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+            font-weight: 700;
+            box-shadow: 0 3px 10px rgba(46, 204, 113, 0.25);
+        }
+
+        .step-content {
+            margin-left: 60px;
+        }
+
+        .step h2 {
+            font-size: 1.4em;
+            margin-bottom: 12px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .step p {
+            margin-bottom: 12px;
+            line-height: 1.7;
+            color: #495057;
+        }
+
+        .step-detail {
+            background: #f8f9fa;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin: 12px 0;
+            border-left: 3px solid #2ecc71;
+            font-size: 0.95em;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border-left-color: #ffc107;
+            color: #856404;
+        }
+
+        .info {
+            background: #e7f3ff;
+            border-left-color: #0066cc;
+            color: #004085;
+        }
+
+        .success-section {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            padding: 28px 32px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 6px 20px rgba(46, 204, 113, 0.25);
+        }
+
+        .checkmark {
+            width: 50px;
+            height: 50px;
+            background: white;
+            color: #2ecc71;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            flex-shrink: 0;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .success-content h2 {
+            font-size: 1.4em;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .success-content p {
+            line-height: 1.7;
+            font-size: 1em;
+        }
+
+        .remember-section {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+            padding: 28px 32px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 20px rgba(44, 62, 80, 0.25);
+        }
+
+        .remember-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+
+        .remember-items {
+            display: grid;
+            gap: 12px;
+        }
+
+        .remember-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .remember-item:last-child {
+            border-bottom: none;
+        }
+
+        .remember-label {
+            font-size: 1.05em;
+            opacity: 0.85;
+        }
+
+        .remember-value {
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        code {
+            background: rgba(0, 0, 0, 0.05);
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-family: "SF Mono", "Monaco", "Courier New", monospace;
+            color: #e83e8c;
+            font-size: 0.9em;
+        }
+
+        .highlight {
+            color: white;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 15px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .header {
+                padding: 40px 24px;
+            }
+
+            .step {
+                padding: 24px 20px;
+            }
+
+            .step-content {
+                margin-left: 60px;
+            }
+
+            .step-number {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2em;
+                left: 20px;
+                top: 24px;
+            }
+
+            .prep-items {
+                grid-template-columns: 1fr;
+            }
+
+            .success-section {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="white"/>
+                </svg>
+                <span>润物AI配置工具</span>
+                <span class="badge">DSH版</span>
+            </div>
+            <h1>3 步配置<br>DeepSeek Harness</h1>
+        </div>
+
+        <div class="prep-section">
+            <div class="prep-title">开始前准备</div>
+            <div class="prep-items">
+                <div class="prep-item">
+                    <strong>兑换码</strong>
+                    <small>商家发给你的唯一令牌</small>
+                </div>
+                <div class="prep-item">
+                    <strong>手机号</strong>
+                    <small>11 位，就填你的手机号</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <h2>解压</h2>
+                <p>右键压缩包 → <code>【全部解压缩】</code> → <code>【解压到桌面】</code></p>
+                <div class="step-detail warning">
+                    ⚠️ 不要在压缩包里直接双击打开
+                </div>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <h2>打开</h2>
+                <p>双击 <code>润物AI-配置工具-DSH版.exe</code></p>
+                <p>弹出蓝色提示框： <code>【更多信息】</code> → <code>【仍要运行】</code></p>
+                <div class="step-detail info">
+                    这是 Windows 对新软件的常规警告页，可以放心运行
+                </div>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <h2>填写</h2>
+                <p>粘贴兑换码，填手机号，点 <code>【开始配置】</code></p>
+                <p>核对手机号，点 <code>【确认】</code> 并启动</p>
+            </div>
+        </div>
+
+        <div class="success-section">
+            <div class="checkmark">✓</div>
+            <div class="success-content">
+                <h2>等它自动完成</h2>
+                <p>预计约 3~5 分钟</p>
+                <p>自动注册、兑现、安装 DSH、写入配置。<span class="highlight">不要关闭窗口</span>，完成后直接 <code>【打开 DSH】</code></p>
+            </div>
+        </div>
+
+        <div class="remember-section">
+            <h3>记住这几条</h3>
+            <div class="remember-items">
+                <div class="remember-item">
+                    <span class="remember-label">账号</span>
+                    <span class="remember-value">手机号</span>
+                </div>
+                <div class="remember-item">
+                    <span class="remember-label">密码</span>
+                    <span class="remember-value">手机号后 8 位</span>
+                </div>
+                <div class="remember-item">
+                    <span class="remember-label">以后兑现</span>
+                    <span class="remember-value">打开工具 → 粘贴兑现码 → 兑现</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

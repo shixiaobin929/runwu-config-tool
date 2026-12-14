@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>stage</title>
+<link rel="stylesheet" href="stage.css">
+</head>
+<body>
+<div id="stage">
+  <div id="bg"><i class="blob b1"></i><i class="blob b2"></i></div>
+
+  <!-- 顶栏：教程标题 + 章节进度 -->
+  <div id="hdr" class="layer">
+    <div class="hdr-l"><img src="/src/assets/images/logo-leaf.png" alt=""><span>润物AI 配置工具 · DSH 版使用教程</span></div>
+    <div class="chapters" id="chapters"></div>
+  </div>
+
+  <!-- 右侧说明面板 -->
+  <div id="panel" class="layer"></div>
+
+  <!-- 资源管理器（仿 Windows 10） -->
+  <div id="explorer" class="layer win10">
+    <div class="w-title"><span class="w-ico fold"></span><span id="ex-title">下载</span><span class="w-btns"><i>—</i><i>☐</i><i class="x">✕</i></span></div>
+    <div class="w-ribbon"><span class="file">文件</span><span>主页</span><span>共享</span><span>查看</span></div>
+    <div class="w-addr">
+      <span class="nav">←</span><span class="nav">→</span><span class="nav">↑</span>
+      <div class="path" id="ex-path"><span class="w-ico fold sm"></span>此电脑 › 下载</div>
+      <div class="search" id="ex-search">搜索"下载"</div>
+    </div>
+    <div class="w-body">
+      <div class="w-nav">
+        <div class="hd">★ 快速访问</div>
+        <div><span class="w-ico desk sm"></span>桌面</div>
+        <div class="sel"><span class="w-ico dl sm"></span>下载</div>
+        <div><span class="w-ico doc sm"></span>文档</div>
+        <div><span class="w-ico pic sm"></span>图片</div>
+        <div class="hd2"><span class="w-ico pc sm"></span>此电脑</div>
+        <div><span class="w-ico drive sm"></span>本地磁盘 (C:)</div>
+        <div><span class="w-ico drive sm"></span>新加卷 (D:)</div>
+      </div>
+      <div class="w-main">
+        <div class="w-cols"><span class="c1">名称</span><span class="c2">修改日期</span><span class="c3">类型</span><span class="c4">大小</span></div>
+        <div id="ex-rows"></div>
+      </div>
+    </div>
+    <div class="w-status" id="ex-status">3 个项目</div>
+  </div>
+
+  <!-- 右键菜单 -->
+  <div id="ctx" class="layer">
+    <div>打开(O)</div><div>在新窗口中打开(E)</div><div id="ctx-extract"><b>全部解压缩(T)...</b></div><div>固定到"开始"屏幕</div>
+    <hr><div><span class="shield"></span>使用 Microsoft Defender扫描...</div><div>共享</div><div>打开方式(H)<em>›</em></div>
+    <hr><div>授予访问权限(G)<em>›</em></div><div>还原以前的版本(V)</div>
+    <hr><div>发送到(N)<em>›</em></div>
+    <hr><div>剪切(T)</div><div>复制(C)</div>
+    <hr><div>创建快捷方式(S)</div><div>删除(D)</div><div>重命名(M)</div>
+    <hr><div>属性(R)</div>
+  </div>
+
+  <!-- 解压向导 -->
+  <div id="extract" class="layer win10 dlg">
+    <div class="w-title"><span>‹</span><span class="w-ico zip sm"></span><span>提取压缩(Zipped)文件夹</span><span class="w-btns"><i class="x">✕</i></span></div>
+    <div class="dlg-body" id="ex-step1">
+      <div class="dlg-h">选择一个目标并提取文件</div>
+      <div class="dlg-l">文件将被提取到这个文件夹(F):</div>
+      <div class="dlg-in"><span class="txt">C:\Users\用户\Downloads\润物AI配置工具-DSH版（请先解压）</span><span class="bt">浏览(R)...</span></div>
+      <div class="dlg-cb"><span class="cb">✓</span>完成时显示提取的文件(H)</div>
+    </div>
+    <div class="dlg-body" id="ex-step2" hidden>
+      <div class="dlg-h">正在复制 3 个项目</div>
+      <div class="dlg-l">从 润物AI配置工具-DSH版（请先解压） 到 润物AI配置工具-DSH版（请先解压）</div>
+      <div class="pbar"><i id="ex-pfill"></i></div>
+    </div>
+    <div class="dlg-foot"><span class="wbtn def" id="ex-ok">提取(E)</span><span class="wbtn">取消</span></div>
+  </div>
+
+  <!-- 错误示范：压缩包内直接打开 -->
+  <div id="p6win" class="layer appwin"><iframe id="p6frame" src="/index.html?p6=1" width="850" height="700"></iframe></div>
+  <div id="p6tag" class="layer tag-bad">✕ 错误做法：在压缩包里直接双击</div>
+
+  <!-- SmartScreen -->
+  <div id="smart" class="layer">
+    <div class="ss-x">✕</div>
+    <div class="ss-h">Windows 已保护你的电脑</div>
+    <div class="ss-p">Microsoft Defender SmartScreen 阻止了无法识别的应用启动。运行此应用可能会导致你的电脑存在风险。</div>
+    <div class="ss-more" id="ss-more">更多信息</div>
+    <div class="ss-info" id="ss-info" hidden>
+      <div><span>应用:</span>润物AI-配置工具-DSH版.exe</div>
+      <div><span>发布者:</span>未知发布者</div>
+    </div>
+    <div class="ss-foot"><span class="ss-btn" id="ss-run" hidden>仍要运行</span><span class="ss-btn">不运行</span></div>
+  </div>
+
+  <!-- 配置工具窗口（真实前端） -->
+  <div id="appwin" class="layer appwin"><iframe id="app" src="/index.html" width="850" height="700"></iframe></div>
+
+  <!-- 浏览器（真实网站截图） -->
+  <div id="browser" class="layer">
+    <div class="br-tabs"><div class="br-tab"><img src="/src/assets/images/logo-leaf.png" alt="">润物AI<span>✕</span></div><div class="br-plus">+</div><div class="w-btns"><i>—</i><i>☐</i><i class="x">✕</i></div></div>
+    <div class="br-bar"><span>←</span><span>→</span><span>↻</span><div class="br-url"><span class="lock">🔒</span><span id="br-url">https://www.runwuai.com/sign-in</span></div><span>☆</span><span>⋯</span></div>
+    <div class="br-view" id="br-view"></div>
+  </div>
+  <!-- 封面 -->
+  <div id="cover" class="layer full">
+    <div class="cv-l">
+      <div class="cv-tag">新用户上手教程</div>
+      <div class="cv-brand"><img src="/src/assets/images/logo-leaf.png" alt=""><span>润物AI 配置工具</span></div>
+      <h1>DeepSeek Harness<br>一键配置</h1>
+      <div class="cv-sub">填兑换码和手机号，其余全部自动完成</div>
+      <div class="cv-steps"><span><b>1</b>解压</span><i></i><span><b>2</b>打开</span><i></i><span><b>3</b>填写</span><i></i><span><b>✓</b>开始使用</span></div>
+      <div class="cv-note">DSH 版演示 · WorkBuddy 版操作相同</div>
+    </div>
+  </div>
+
+  <!-- 准备 -->
+  <div id="prep" class="layer full light">
+    <div class="pp-h" id="pp-h">开始前，准备好这两样</div>
+    <div class="pp-cards">
+      <div class="pp-card" id="pp-c1">
+        <div class="pp-ico">
+          <svg viewBox="0 0 48 48" width="56" height="56"><path d="M6 14a4 4 0 0 1 4-4h28a4 4 0 0 1 4 4v5a5 5 0 0 0 0 10v5a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4v-5a5 5 0 0 0 0-10z" fill="#EAF6EF" stroke="#189B4A" stroke-width="2.5"/><path d="M30 12v24" stroke="#189B4A" stroke-width="2.5" stroke-dasharray="3 3"/></svg>
+        </div>
+        <div class="pp-t">兑换码</div>
+        <div class="pp-d">拼多多下单后，商家发给你的一串字符</div>
+        <div class="pp-s mono">7f3c9e21b4d84a6f9c0e5b2a1d7e8f40</div>
+      </div>
+      <div class="pp-card" id="pp-c2">
+        <div class="pp-ico">
+          <svg viewBox="0 0 48 48" width="56" height="56"><rect x="14" y="5" width="20" height="38" rx="4" fill="#EAF6EF" stroke="#189B4A" stroke-width="2.5"/><path d="M21 37h6" stroke="#189B4A" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="pp-t">手机号</div>
+        <div class="pp-d">11 位国内手机号，就是你的登录账号</div>
+        <div class="pp-s mono">138 1234 5678</div>
+      </div>
+    </div>
+    <div class="pp-foot" id="pp-f">另外需要一台 Windows 10 / 11 电脑</div>
+  </div>
+
+  <!-- 结尾 -->
+  <div id="outro" class="layer full light">
+    <div class="ot-h" id="ot-h">三步完成配置</div>
+    <div class="ot-cards">
+      <div class="ot-card" id="ot-c1"><b>1</b><div class="t">解压压缩包</div><div class="d">右键 →「全部解压缩」</div></div>
+      <div class="ot-card" id="ot-c2"><b>2</b><div class="t">打开配置工具</div><div class="d">蓝色提示：更多信息 → 仍要运行</div></div>
+      <div class="ot-card" id="ot-c3"><b>3</b><div class="t">填兑换码和手机号</div><div class="d">密码 = 手机号后 8 位</div></div>
+    </div>
+    <div class="ot-bottom" id="ot-r2">
+      <div class="ot-qr"><img src="qr.png" alt=""></div>
+      <div><div class="ot-q1">遇到问题？微信扫码联系客服</div><div class="ot-q2">工具右上角「遇到问题？联系客服」也能找到</div><div class="ot-q3">WorkBuddy 版操作完全相同</div></div>
+    </div>
+  </div>
+
+  <!-- 覆盖层：聚光、高亮框、标注、按键提示、加速角标、鼠标 -->
+  <div id="spot" class="layer"></div>
+  <div id="ring" class="layer"></div>
+  <div id="callout" class="layer"></div>
+  <div id="keys" class="layer"><kbd>Ctrl</kbd>+<kbd>V</kbd></div>
+  <div id="fast" class="layer">▶▶ 画面已加速</div>
+  <div id="ripple" class="layer"></div>
+  <div id="cursor" class="layer"><svg width="30" height="40" viewBox="0 0 30 40"><path d="M2 2 L2 31 L9.5 24 L14.5 36 L19.5 34 L14.5 22.5 L25 22.5 Z" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg></div>
+
+  <!-- 字幕 -->
+  <div id="subs" class="layer"><span id="sub-t"></span></div>
+</div>
+<script type="module" src="stage.js"></script>
+</body>
+</html>

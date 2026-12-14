@@ -1,0 +1,145 @@
+// 已弃用：新用户版不支持 ZCode。保留测试供未来启用时参考。
+// 启用方法：把 zcode_disabled.go.txt 改回 zcode.go，本文件改回 zcode_test.go。
+package clients
+// ---- ZCode ----
+
+func TestZCodeWrite(t *testing.T) {
+	m := sandbox(t)
+	p := ConfigParams{BaseURL: "http://x:3000/v1", APIType: "openai-chat-completions", SK: "sk-t", Models: testModels}
+
+	// v2 主配置
+	if err := m.Configure(ZCode, p); err != nil {
+		t.Fatalf("Configure: %v", err)
+	}
+	var doc map[string]any
+	b, _ := os.ReadFile(m.ZCodeConfigPath())
+	if err := json.Unmarshal(b, &doc); err != nil {
+		t.Fatalf("config.json 解析失败: %v", err)
+	}
+	prov := doc["provider"].(map[string]any)["runwu"].(map[string]any)
+	if prov["name"] != "润物AI" || prov["kind"] != "openai-compatible" {
+		t.Fatalf("provider.runwu 字段不对: %+v", prov)
+	}
+
+	// provider_config.json
+	var pc map[string]any
+	b2, _ := os.ReadFile(m.ZCodeProviderPath())
+	if err := json.Unmarshal(b2, &pc); err != nil {
+		t.Fatalf("provider_config.json 解析失败: %v", err)
+	}
+	conf := pc["config"].(map[string]any)
+	rules := conf["providerConfigRules"].([]any)
+	if len(rules) != 1 {
+		t.Fatalf("应有 1 条规则，实际 %d", len(rules))
+	}
+
+	// 用户已有其它 provider 时：保留 + runwu 替换
+	doc["provider"].(map[string]any)["mine"] = map[string]any{"name": "x"}
+	b, _ = json.Marshal(doc)
+	if err := WriteTextNoBOM(m.ZCodeConfigPath(), string(b)); err != nil {
+		t.Fatal(err)
+	}
+	if err := m.Configure(ZCode, p); err != nil {
+		t.Fatal(err)
+	}
+	b, _ = os.ReadFile(m.ZCodeConfigPath())
+	if !strings.Contains(string(b), `"mine"`) || !strings.Contains(string(b), `"runwu"`) {
+		t.Fatal("已有 provider 未保留")
+	}
+	if !m.Configured(ZCode) {
+		t.Fatal("Configured(ZCode) 应为 true")
+	}
+
+	// 旧布局：存在才同步
+	if err := WriteTextNoBOM(m.ZCodeLegacyPath(), "{}"); err != nil {
+		t.Fatal(err)
+	}
+	if err := m.Configure(ZCode, p); err != nil {
+		t.Fatal(err)
+	}
+	b, _ = os.ReadFile(m.ZCodeLegacyPath())
+	if !strings.Contains(string(b), `"runwu"`) {
+		t.Fatal("旧布局未同步写入")
+	}
+
+	if ok, err := m.Restore(ZCode); err != nil || !ok {
+		t.Fatalf("Restore: ok=%v err=%v", ok, err)
+	}
+}
+
+// ---- WorkBuddy ----
+
+func TestWBArrayAndObjectForms(t *testing.T) {
+	m := sandbox(t)
+	p := ConfigParams{BaseURL: "http://x:3000/v1", SK: "sk-t", Models: testModels}
+
+	// 数组形态
+	if err := m.Configure(WB, p); err != nil {
+		t.Fatalf("Configure: %v", err)
+	}
+	var arr []map[string]any
+	b, _ := os.ReadFile(m.WBModelsPath())
+	if err := json.Unmarshal(b, &arr); err != nil {
+		t.Fatalf("数组解析失败: %v", err)
+	}
+	if len(arr) != 2 {
+		t.Fatalf("应有 2 条，实际 %d", len(arr))
+	}
+
+	// 追加其它 vendor + 重跑幂等
+	other := map[string]any{"id": "other-model", "vendor": "someone"}
+	b2, _ := json.Marshal(append(arr, other))
+	if err := WriteTextNoBOM(m.WBModelsPath(), string(b2)); err != nil {
+		t.Fatal(err)
+	}
+	if err := m.Configure(WB, p); err != nil {
+		t.Fatal(err)
+	}
+	var arr2 []map[string]any
+	b, _ = os.ReadFile(m.WBModelsPath())
+	if err := json.Unmarshal(b, &arr2); err != nil {
+		t.Fatal(err)
+	}
+	if len(arr2) != 3 {
+		t.Fatalf("重跑后应有 3 条（2 runwu + 1 other），实际 %d", len(arr2))
+	}
+	runwuCount := 0
+	for _, e := range arr2 {
+		if e["vendor"] == "runwu" {
+			runwuCount++
+		}
+	}
+	if runwuCount != 2 {
+		t.Fatalf("runwu 条目应为 2，实际 %d", runwuCount)
+	}
+
+	// 对象形态 {models:[...]}
+	obj := map[string]any{"models": []any{map[string]any{"id": "z", "vendor": "abc"}}, "extra": 1}
+	b3, _ := json.Marshal(obj)
+	if err := WriteTextNoBOM(filepath.Join(m.Home, ".workbuddy", "models.json"), string(b3)); err != nil {
+		t.Fatal(err)
+	}
+	if err := m.Configure(WB, p); err != nil {
+		t.Fatal(err)
+	}
+	var doc map[string]any
+	b, _ = os.ReadFile(m.WBModelsPath())
+	if err := json.Unmarshal(b, &doc); err != nil {
+		t.Fatalf("对象形态解析失败: %v", err)
+	}
+	if doc["extra"] == nil {
+		t.Fatal("对象形态丢了其它键")
+	}
+	models := doc["models"].([]any)
+	if len(models) != 3 {
+		t.Fatalf("对象形态应有 3 条，实际 %d", len(models))
+	}
+	if !m.Configured(WB) {
+		t.Fatal("Configured(WB) 应为 true")
+	}
+	if ok, err := m.Restore(WB); err != nil || !ok {
+		t.Fatalf("Restore: ok=%v err=%v", ok, err)
+	}
+}
+
+// ---- 检测：注册表查的是真实机器，沙盒只隔离文件系统，不做未安装断言 ----

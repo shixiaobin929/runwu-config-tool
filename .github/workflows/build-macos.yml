@@ -1,0 +1,53 @@
+name: Build macOS
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup Go
+      uses: actions/setup-go@v5
+      with:
+        go-version: '1.26.0'
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+
+    - name: Install Wails CLI
+      run: go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.1
+
+    - name: Install frontend dependencies
+      run: cd frontend && npm install
+
+    - name: Build application
+      run: wails build -platform darwin/universal -skipbindings
+      env:
+        CGO_ENABLED: 1
+
+    - name: List build output
+      run: |
+        echo "=== Build directory ==="
+        ls -lh build/bin/ || echo "No build/bin directory"
+        find . -name "*.app" -o -name "runwu-newbie" | head -20
+
+    - name: Upload artifacts
+      uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: macos-build
+        path: |
+          build/bin/
+          **/*.app
+        retention-days: 7

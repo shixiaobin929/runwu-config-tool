@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:750px;overflow-x:hidden}body{background:#EEF5F0;font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:#1F2937}
+.hero{background:linear-gradient(135deg,#0B5E2B,#169A4B);color:#fff;padding:54px 48px 120px;position:relative}
+.brand{display:flex;align-items:center;gap:12px;font-size:26px;font-weight:700;color:#DFF7E8}
+.brand img{width:44px;height:44px;background:#fff;border-radius:12px;padding:5px}
+.hero h1{font-size:64px;font-weight:900;line-height:1.2;margin-top:26px}
+.hero .sub{font-size:26px;color:#D6F2E1;margin-top:14px}
+.hero .tag{position:absolute;right:44px;top:56px;font-size:20px;border:1.5px solid rgba(255,255,255,.55);border-radius:30px;padding:6px 16px;color:#E7FFF0}
+.wrap{padding:0 28px 40px;margin-top:-84px;position:relative}
+.card{background:#fff;border-radius:26px;padding:34px 32px;margin-bottom:24px;box-shadow:0 10px 30px rgba(16,60,32,.08)}
+.prep{display:flex;gap:18px}
+.prep .it{flex:1;background:#F3F8F5;border-radius:18px;padding:20px 22px}
+.prep .k{font-size:30px;font-weight:800;color:#14301F}
+.prep .v{font-size:21px;color:#5B6B62;margin-top:6px;line-height:1.45}
+.ptitle{font-size:24px;color:#5B6B62;margin-bottom:18px;font-weight:700}
+.step{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.step b{flex:none;width:58px;height:58px;border-radius:50%;background:#189B4A;color:#fff;font-size:30px;display:flex;align-items:center;justify-content:center}
+.step .t{font-size:38px;font-weight:800;color:#14301F}
+.step .s{font-size:22px;color:#6B7A70;margin-left:auto}
+.do{font-size:27px;line-height:1.6;color:#33413A;margin-bottom:18px}
+.do em{font-style:normal;color:#0F7A38;font-weight:800}
+.shot{display:block;width:100%;border-radius:14px;border:1.5px solid #E1E9E4}
+.warn{margin-top:18px;background:#FDECEC;color:#B91C1C;border-radius:14px;padding:14px 18px;font-size:23px;font-weight:700}
+.note{margin-top:18px;background:#EAF6EF;color:#0F5F2E;border-radius:14px;padding:14px 18px;font-size:23px;line-height:1.5}
+.row{display:flex;gap:16px;align-items:center}
+.row .shot{flex:1;min-width:0;width:0}
+.key{background:#14301F;color:#fff}
+.key .h{font-size:30px;font-weight:800;margin-bottom:18px;color:#9BE7B8}
+.key .l{display:flex;justify-content:space-between;align-items:center;font-size:28px;padding:14px 0;border-top:1px solid rgba(255,255,255,.12)}
+.key .l:first-of-type{border-top:0}
+.key .l span{color:#B8CCC0;font-size:24px}
+.key .l b{font-size:30px}
+.sup{display:flex;gap:26px;align-items:center}
+.sup img{width:170px;height:170px;object-fit:cover;border-radius:12px;border:1.5px solid #E1E9E4}
+.sup .a{font-size:32px;font-weight:800;color:#14301F}
+.sup .b{font-size:23px;color:#5B6B62;margin-top:10px;line-height:1.5}
+.foot{text-align:center;font-size:20px;color:#7A8A80;padding:6px 0 10px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="brand"><img src="logo.png" alt="">润物AI 配置工具</div>
+  <div class="tag">DSH 版 · WorkBuddy 版同理</div>
+  <h1>3 步配置<br>DeepSeek Harness</h1>
+  <div class="sub">填兑换码和手机号，其余全部自动完成</div>
+</div>
+<div class="wrap">
+  <div class="card">
+    <div class="ptitle">开始前准备</div>
+    <div class="prep">
+      <div class="it"><div class="k">兑换码</div><div class="v">商家发给你的一串字符</div></div>
+      <div class="it"><div class="k">手机号</div><div class="v">11 位，就是你的账号</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step"><b>1</b><span class="t">解压</span></div>
+    <div class="do">右键压缩包 → <em>「全部解压缩」</em> → <em>「提取」</em></div>
+    <img class="shot" src="x_unzip.png" alt="">
+    <div class="warn">✕ 不要在压缩包里直接双击打开</div>
+  </div>
+
+  <div class="card">
+    <div class="step"><b>2</b><span class="t">打开</span></div>
+    <div class="do">双击 <em>「润物AI-配置工具-DSH版」</em><br>弹出蓝色提示：<em>「更多信息」</em> → <em>「仍要运行」</em></div>
+    <img class="shot" src="x_smart.png" alt="">
+    <div class="note">这是 Windows 对新软件的常规提示，可以放心运行</div>
+  </div>
+
+  <div class="card">
+    <div class="step"><b>3</b><span class="t">填写</span></div>
+    <div class="do">粘贴兑换码，填手机号，点 <em>「开始配置」</em></div>
+    <img class="shot" src="fill.png" alt="">
+    <div class="do" style="margin:22px 0 14px">核对手机号，点 <em>「确认，开始」</em></div>
+    <img class="shot" src="phone.png" alt="" style="width:62%;margin:0 auto">
+  </div>
+
+  <div class="card">
+    <div class="step"><b>✓</b><span class="t">等它自动完成</span><span class="s">首次约 3～5 分钟</span></div>
+    <div class="do">自动注册、兑换、安装 DSH、写入配置。<br><em>不要关闭窗口。</em>完成后点 <em>「打开 DSH」</em></div>
+    <div class="row"><img class="shot" src="progress.png" alt=""><img class="shot" src="done.png" alt=""></div>
+  </div>
+
+  <div class="card key">
+    <div class="h">记住这几条</div>
+    <div class="l"><span>账号</span><b>手机号</b></div>
+    <div class="l"><span>密码</span><b>手机号后 8 位</b></div>
+    <div class="l"><span>以后充值</span><b>打开工具 → 粘贴兑换码 → 兑换</b></div>
+  </div>
+
+  <div class="card">
+    <div class="sup">
+      <img src="qr.png" alt="">
+      <div><div class="a">遇到问题？扫码找客服</div><div class="b">工具右上角「联系客服」也能找到<br>先点「复制诊断信息」，一起发给客服</div></div>
+    </div>
+  </div>
+  <div class="foot">润物AI · 配置工具使用说明</div>
+</div>
+</body>
+</html>

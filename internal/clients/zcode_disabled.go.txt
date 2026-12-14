@@ -1,0 +1,242 @@
+package clients
+
+// ZCode：~/.zcode/v2/config.json（provider.runwu 整体替换）
+//       + ~/.zcode/v2/provider_config.json（数组过滤重建，3.14+ 秒级热读）
+//       + 旧布局 ~/.zcode/config.json 存在时同步一份。
+
+import (
+	"encoding/json"
+	"fmt"
+	"strings"
+)
+
+// ZCodeConfigPath v2 主配置。
+func (m *Manager) ZCodeConfigPath() string       { return m.homeJoin(".zcode", "v2", "config.json") }
+func (m *Manager) ZCodeProviderPath() string     { return m.homeJoin(".zcode", "v2", "provider_config.json") }
+func (m *Manager) ZCodeLegacyPath() string       { return m.homeJoin(".zcode", "config.json") }
+
+// DetectZCode 检测。
+func (m *Manager) DetectZCode() DetectResult {
+	if p := findExeByRegistry("ZCode", "ZCode.exe"); p != "" {
+		return DetectResult{Installed: true, ExePath: p}
+	}
+	p2 := m.homeJoin("AppData", "Local", "Programs", "ZCode", "ZCode.exe")
+	if exeExists(p2) {
+		return DetectResult{Installed: true, ExePath: p2}
+	}
+	p3 := m.homeJoin(".zcode", "ZCode.exe")
+	if exeExists(p3) {
+		return DetectResult{Installed: true, ExePath: p3}
+	}
+	if st, err := m.homeStat(".zcode"); err == nil && st.IsDir() {
+		return DetectResult{Installed: true, DirOnly: true}
+	}
+	return DetectResult{}
+}
+
+// zcodeKind api type → config.json 的 kind 字段。
+func zcodeKind(apiType string) string {
+	switch apiType {
+	case "anthropic-messages":
+		return "anthropic"
+	case "openai-responses":
+		return "openai"
+	default: // openai-chat-completions
+		return "openai-compatible"
+	}
+}
+
+// zcodeBaseURL 把 baseURL 归一成该协议真正需要的形状。
+//
+// ZCode 把 api.baseUrl 当作前缀直接拼后缀：
+//   - anthropic-messages      -> baseUrl + "/v1/messages"（所以给根路径）
+//   - openai-responses        -> baseUrl + "/responses"  （所以必须带 /v1）
+//   - openai-chat-completions -> baseUrl + "/chat/completions"（所以必须带 /v1）
+//
+// 少写 /v1 时 openai-responses 会打到 POST /responses —— newapi 的 web 前端
+// 路由会返回 200 + text/html 的 SPA 页面，客户端解析不出任何内容，表现为
+// “模型未返回任何内容 / empty_model_response”，而服务端日志一片正常。
+func zcodeBaseURL(baseURL, apiType string) string {
+	b := strings.TrimSuffix(strings.TrimSpace(baseURL), "/")
+	if apiType == "anthropic-messages" {
+		// 已带 /v1 的根路径要去掉，否则会变成 /v1/v1/messages
+		return strings.TrimSuffix(b, "/v1")
+	}
+	if !strings.HasSuffix(b, "/v1") {
+		b += "/v1"
+	}
+	return b
+}
+
+// ConfigureZCode 写入 ZCode 配置。
+// baseURL 默认 server+"/v1"；apiType 为 anthropic-messages 时用 server 根路径。
+func (m *Manager) ConfigureZCode(baseURL, apiType, sk string, models []string) error {
+	baseURL = zcodeBaseURL(baseURL, apiType)
+	if err := m.writeZCodeConfig(baseURL, apiType, sk, models); err != nil {
+		return err
+	}
+	if err := m.writeZCodeProviderConfig(apiType, sk, baseURL, models); err != nil {
+		return err
+	}
+	// 旧布局同步：存在才写
+	if _, err := osStat(m.ZCodeLegacyPath()); err == nil {
+		return m.writeZCodeConfigTo(m.ZCodeLegacyPath(), baseURL, apiType, sk, models)
+	}
+	return nil
+}
+
+// writeZCodeConfigTo 把 v2/config.json 对象写到指定路径。
+func (m *Manager) writeZCodeConfigTo(path, baseURL, apiType, sk string, models []string) error {
+	doc := map[string]any{}
+	if data, err := osReadFile(path); err == nil && len(data) > 0 {
+		_ = json.Unmarshal(data, &doc) // 解析失败当空对象重建（与 PS 一致）
+		if doc == nil {
+			doc = map[string]any{}
+		}
+	}
+	modelsMap := map[string]any{}
+	for _, id := range models {
+		modelsMap[id] = map[string]any{
+			"name": id,
+			"modalities": map[string]any{
+				"input":  []string{"text"},
+				"output": []string{"text"},
+			},
+		}
+	}
+	provider := map[string]any{
+		"name":    "润物AI",
+		"kind":    zcodeKind(apiType),
+		"enabled": true,
+		"source":  "custom",
+		"options": map[string]any{
+			"apiKey":  sk,
+			"baseURL": baseURL,
+		},
+		"models": modelsMap,
+	}
+	providers, _ := doc["provider"].(map[string]any)
+	if providers == nil {
+		providers = map[string]any{}
+	}
+	providers["runwu"] = provider // 整体替换自己的条目，其它 provider 不动
+	doc["provider"] = providers
+
+	b, err := json.MarshalIndent(doc, "", "  ")
+	if err != nil {
+		return err
+	}
+	if err := BackupFile(path); err != nil {
+		return err
+	}
+	return WriteTextNoBOM(path, string(b)+"\n")
+}
+
+func (m *Manager) writeZCodeConfig(baseURL, apiType, sk string, models []string) error {
+	return m.writeZCodeConfigTo(m.ZCodeConfigPath(), baseURL, apiType, sk, models)
+}
+
+// writeZCodeProviderConfig 写 v2/provider_config.json（数组过滤重建）。
+func (m *Manager) writeZCodeProviderConfig(apiType, sk, baseURL string, models []string) error {
+	path := m.ZCodeProviderPath()
+	doc := map[string]any{}
+	if data, err := osReadFile(path); err == nil && len(data) > 0 {
+		_ = json.Unmarshal(data, &doc)
+		if doc == nil {
+			doc = map[string]any{}
+		}
+	}
+	if _, ok := doc["schemaVersion"]; !ok {
+		doc["schemaVersion"] = 1
+	}
+	conf, _ := doc["config"].(map[string]any)
+	if conf == nil {
+		conf = map[string]any{}
+	}
+
+	ids := make([]any, 0, len(models))
+	order := make([]any, 0, len(models))
+	for _, id := range models {
+		ids = append(ids, id)
+		order = append(order, id)
+	}
+	rule := map[string]any{
+		"providerId":   "runwu",
+		"providerName": "润物AI",
+		"enabled":      true,
+		"config": map[string]any{
+			"group":            "standard-personal",
+			"access":           map[string]any{"type": "api-key", "apiKey": sk},
+			"api":              map[string]any{"type": apiType, "baseUrl": baseURL},
+			"personalModelIds": ids,
+			"modelOrder":       order,
+		},
+	}
+
+	// providerConfigRules：过滤掉 runwu 旧条目再追加
+	rules, _ := conf["providerConfigRules"].([]any)
+	var kept []any
+	for _, r := range rules {
+		rm, _ := r.(map[string]any)
+		if rm != nil && rm["providerId"] == "runwu" {
+			continue
+		}
+		kept = append(kept, r)
+	}
+	kept = append(kept, rule)
+	conf["providerConfigRules"] = kept
+
+	// providerModelRules：保留用户在该模型上已有的手动设置（上下文窗口、
+	// reasoningLevel 的取值等），只把本工具自己的条目重建，避免每次配置都把
+	// 能力声明删空、让 thoughtLevel 之类的设置退化成默认值。
+	// 注意：这里不新增模型规则条目——规则缺省时 ZCode 用模板默认值即可，
+	// 一旦写了就必须写全（ZCode 会严格校验字段）。
+	mrules, _ := conf["providerModelRules"].([]any)
+	var mkept []any
+	for _, r := range mrules {
+		rm, _ := r.(map[string]any)
+		if rm != nil && rm["providerId"] == "runwu" {
+			continue // 旧条目丢弃，下面不重建
+		}
+		mkept = append(mkept, r)
+	}
+	conf["providerModelRules"] = mkept
+	doc["config"] = conf
+
+	b, err := json.MarshalIndent(doc, "", "  ")
+	if err != nil {
+		return err
+	}
+	if err := BackupFile(path); err != nil {
+		return err
+	}
+	return WriteTextNoBOM(path, string(b)+"\n")
+}
+
+// RestoreZCode 还原两个配置文件 + 旧布局。
+func (m *Manager) RestoreZCode() (bool, error) {
+	restored := false
+	for _, p := range []string{m.ZCodeConfigPath(), m.ZCodeProviderPath()} {
+		ok, err := RestoreFile(p)
+		if err != nil {
+			return restored, err
+		}
+		restored = restored || ok
+	}
+	return restored, nil
+}
+
+// LaunchZCode 启动。
+func (m *Manager) LaunchZCode(d DetectResult) error {
+	exe := d.ExePath
+	if !exeExists(exe) {
+		exe = findExeByRegistry("ZCode", "ZCode.exe")
+	}
+	if !exeExists(exe) {
+		exe = m.homeJoin("AppData", "Local", "Programs", "ZCode", "ZCode.exe")
+	}
+	if !exeExists(exe) {
+		return fmt.Errorf("未找到 ZCode 可执行文件，无法自动打开")
+	}
+	return startProcess(exe, "")
+}

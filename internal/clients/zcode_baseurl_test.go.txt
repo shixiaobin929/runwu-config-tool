@@ -1,0 +1,35 @@
+package clients
+
+import "testing"
+
+// TestZcodeBaseURL 覆盖各协议下 baseURL 的归一化边界。
+func TestZcodeBaseURL(t *testing.T) {
+	cases := []struct {
+		in, apiType, want string
+	}{
+		// openai-responses 必须带 /v1
+		{"http://60.247.228.190:3000", "openai-responses", "http://60.247.228.190:3000/v1"},
+		{"http://60.247.228.190:3000/", "openai-responses", "http://60.247.228.190:3000/v1"},
+		{"http://60.247.228.190:3000/v1", "openai-responses", "http://60.247.228.190:3000/v1"},
+		{"http://60.247.228.190:3000/v1/", "openai-responses", "http://60.247.228.190:3000/v1"},
+		// openai-chat-completions 同样必须带 /v1
+		{"http://60.247.228.190:3000", "openai-chat-completions", "http://60.247.228.190:3000/v1"},
+		{"http://60.247.228.190:3000/v1", "openai-chat-completions", "http://60.247.228.190:3000/v1"},
+		{"http://60.247.228.190:3000/v1/", "openai-chat-completions", "http://60.247.228.190:3000/v1"},
+		// anthropic-messages 用根路径，且不能重复 /v1
+		{"http://60.247.228.190:3000", "anthropic-messages", "http://60.247.228.190:3000"},
+		{"http://60.247.228.190:3000/v1", "anthropic-messages", "http://60.247.228.190:3000"},
+		{"http://60.247.228.190:3000/v1/", "anthropic-messages", "http://60.247.228.190:3000"},
+		{"https://www.runwuai.com", "anthropic-messages", "https://www.runwuai.com"},
+		{"https://www.runwuai.com/v1", "anthropic-messages", "https://www.runwuai.com"},
+		// 带子路径时不该误删
+		{"https://api.deepseek.com/anthropic/v1", "anthropic-messages", "https://api.deepseek.com/anthropic"},
+		// 空白与空值
+		{"  http://60.247.228.190:3000/v1  ", "openai-responses", "http://60.247.228.190:3000/v1"},
+	}
+	for _, c := range cases {
+		if got := zcodeBaseURL(c.in, c.apiType); got != c.want {
+			t.Errorf("zcodeBaseURL(%q, %q) = %q, want %q", c.in, c.apiType, got, c.want)
+		}
+	}
+}

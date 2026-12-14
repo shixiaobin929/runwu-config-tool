@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润物AI 配置工具</title>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<div class="win">
+  <div class="tbar" style="--wails-draggable:drag">
+    <div class="tbar-l">
+      <img src="/src/assets/images/logo-leaf.png" alt="" width="22" height="22">
+      <span class="app" id="win-title">润物AI 配置工具</span>
+    </div>
+    <div class="tbar-r">
+      <span class="tb-help" style="--wails-draggable:no-drag" onclick="openSystem()">访问润物AI系统</span>
+      <span class="tb-sep"></span>
+      <span class="tb-help" style="--wails-draggable:no-drag" onclick="openSupport()">遇到问题？联系客服</span>
+      <div class="tbtn" id="btn-min" style="--wails-draggable:no-drag" title="最小化">
+        <svg class="ico" width="10" height="10" viewBox="0 0 10 10" shape-rendering="crispEdges"><path d="M0 5h10" stroke="currentColor" stroke-width="1" fill="none"/></svg>
+      </div>
+      <div class="tbtn" id="btn-max" style="--wails-draggable:no-drag" title="最大化 / 还原">
+        <svg class="ico ico-max" width="10" height="10" viewBox="0 0 10 10" shape-rendering="crispEdges"><rect x="0.5" y="0.5" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+        <svg class="ico ico-restore" width="10" height="10" viewBox="0 0 10 10" shape-rendering="crispEdges"><rect x="3" y="0.5" width="6.5" height="6.5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="0.5" y="3" width="6.5" height="6.5" fill="#FBFDFC" stroke="currentColor" stroke-width="1"/></svg>
+      </div>
+      <div class="tbtn close" id="btn-close" style="--wails-draggable:no-drag" title="关闭">
+        <svg class="ico" width="10" height="10" viewBox="0 0 10 10" shape-rendering="crispEdges"><path d="M0.5 0.5l9 9M9.5 0.5l-9 9" stroke="currentColor" stroke-width="1" fill="none"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <main class="main" id="main">
+    <!-- P0 启动页 -->
+    <section id="p0" class="show">
+      <div class="page center boot">
+        <img src="/src/assets/images/logo-leaf.png" alt="" width="52" height="52">
+        <div class="boot-t">润物AI 配置工具</div>
+        <div class="boot-s"><span class="spin"></span>正在连接服务器…</div>
+      </div>
+    </section>
+
+    <!-- P1 首次使用 -->
+    <section id="p1">
+      <div class="page">
+        <h1>一键配置 <span class="cname">WorkBuddy</span></h1>
+        <p class="sub">填好下面两项，其余全部自动完成</p>
+        <label class="field-label" for="in-code">兑换码</label>
+        <input type="text" id="in-code" placeholder="粘贴商家发给你的兑换码" autocomplete="off" spellcheck="false">
+        <div class="ferr" id="code-err">请先粘贴兑换码</div>
+        <label class="field-label" for="in-phone">手机号（以后用它登录）</label>
+        <input type="text" id="in-phone" placeholder="11 位手机号" inputmode="numeric" maxlength="11" autocomplete="off">
+        <div class="ferr" id="phone-err">请输入 1 开头的 11 位手机号</div>
+        <button class="btn big" id="btn-start" onclick="startNew()">开始配置</button>
+        <div class="foot-line" id="p1-cst"></div>
+        <div class="foot-links"><span class="link" onclick="openHelp()">使用说明</span><span class="link" id="p1-back" onclick="goHome()" hidden>返回</span></div>
+      </div>
+    </section>
+    <!-- P2 欢迎回来（复购主页） -->
+    <section id="p2">
+      <div class="page">
+        <div class="card acct">
+          <div class="acct-row">
+            <div>
+              <div class="acct-phone" id="p2-phone">—</div>
+              <div class="acct-st" id="p2-login">已登录 ✓</div>
+            </div>
+            <div class="bal">
+              <div class="k">当前余额</div>
+              <div class="v" id="p2-bal">—</div>
+            </div>
+          </div>
+          <div class="usage" id="p2-usage"><div class="ubar"><i id="p2-ufill"></i></div><div class="utxt" id="p2-utxt"></div></div>
+          <div class="offline" id="p2-offline" hidden>暂时连不上服务器，请检查网络</div>
+        </div>
+
+        <div class="card">
+          <label class="field-label" for="in-code2">充值额度</label>
+          <input type="text" id="in-code2" placeholder="粘贴新的兑换码" autocomplete="off" spellcheck="false">
+          <button class="btn redeem" id="btn-redeem" onclick="redeem()" disabled>兑换</button>
+        </div>
+
+        <div class="card client-row">
+          <img class="clogo" id="p2-clogo" alt="">
+          <div class="mid">
+            <div class="cn" id="p2-cname">WorkBuddy</div>
+            <div class="cs" id="p2-cst"></div>
+          </div>
+          <button class="btn" id="btn-open2" onclick="clientAction(this)">打开</button>
+        </div>
+
+        <div class="foot-links">
+          <span class="link" onclick="openUsage()">查看用量</span>
+          <span class="more">
+            <span class="link" onclick="toggleMore(event)">更多 ▾</span>
+            <div class="menu" id="more-menu" hidden>
+              <div onclick="openAdv()">高级信息</div>
+              <div onclick="switchPhone()">换一个手机号</div>
+            </div>
+          </span>
+          <span class="link" onclick="openHelp()">使用说明</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- P3 执行中 -->
+    <section id="p3">
+      <div class="page">
+        <h1 id="p3-title">正在为你配置，请不要关闭窗口</h1>
+        <div class="nodes" id="nodes"></div>
+        <div class="detail-toggle"><span class="link" id="detail-tg" onclick="toggleDetail()">查看详细过程 ▾</span></div>
+        <div class="detail" id="detail-list" hidden></div>
+      </div>
+    </section>
+    <!-- P4 完成 -->
+    <section id="p4">
+      <div class="page center">
+        <div class="badge ok">✓</div>
+        <h1 id="p4-title">配置完成，可以用了</h1>
+        <p class="money" id="p4-money"></p>
+        <button class="btn big w320" id="btn-open4" onclick="launchClient(this)">打开 WorkBuddy</button>
+        <p class="note" id="p4-acct"></p>
+        <p class="note">下次充值：再打开本工具，粘贴兑换码即可</p>
+        <div class="foot-links spread">
+          <span class="link" id="p4-adv-tg" onclick="toggleAdv4()">高级信息 ▾</span>
+          <span class="link" onclick="goHome()">返回首页</span>
+        </div>
+        <div class="card adv" id="p4-adv" hidden></div>
+      </div>
+    </section>
+
+    <!-- P6 请先解压 -->
+    <section id="p6">
+      <div class="page center">
+        <div class="badge warn">!</div>
+        <h1>请先解压再打开</h1>
+        <p class="sub" id="p6-why">你是直接在压缩包里打开的，工具缺少必要的文件。</p>
+        <ol class="howto">
+          <li>关闭本窗口</li>
+          <li>右键压缩包 →「全部解压缩」（Windows 自带）或「解压到当前文件夹」（360 压缩、好压等）</li>
+          <li>打开解压出来的文件夹，双击里面的 exe</li>
+        </ol>
+        <button class="btn big w200" onclick="quitApp()">关闭</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- 联系客服 -->
+<div class="mask" id="m-support">
+  <div class="modal w380 center">
+    <h3>联系客服</h3>
+    <div class="qr-box" id="sup-qr"><span class="spin"></span></div>
+    <div class="qr-cap" id="sup-cap">微信扫码添加客服</div>
+    <div class="sup-diag">
+      <button class="btn ghost" onclick="copyDiag()">复制诊断信息</button>
+      <span class="hint">发给客服可以更快解决</span>
+    </div>
+    <div class="m-btns"><button class="btn gray" onclick="closeModal('m-support')">关闭</button></div>
+  </div>
+</div>
+
+<!-- 确认手机号 -->
+<div class="mask" id="m-phone">
+  <div class="modal w380">
+    <h3>确认手机号</h3>
+    <p class="m-txt">将用 <b class="mono" id="cf-phone"></b> 作为登录账号<br>密码为手机号后 8 位：<b class="mono" id="cf-pw"></b></p>
+    <div class="m-btns">
+      <button class="btn gray" onclick="closeModal('m-phone')">返回修改</button>
+      <button class="btn" onclick="confirmPhone()">确认，开始</button>
+    </div>
+  </div>
+</div>
+<!-- 客户端正在运行（只在首次使用、重新配置时出现） -->
+<div class="mask" id="m-running">
+  <div class="modal w440">
+    <h3><span class="rn-name"></span> 正在运行</h3>
+    <div id="rn-ask">
+      <p class="m-txt">需要先关闭它才能写入配置。<br>如果有没保存的内容，请先保存。</p>
+      <div class="m-btns">
+        <button class="btn gray" onclick="runningAnswer('cancel')">取消</button>
+        <button class="btn gray" onclick="runningAnswer('wait')">我自己关闭</button>
+        <button class="btn" onclick="runningAnswer('kill')">帮我关闭并继续</button>
+      </div>
+    </div>
+    <div id="rn-wait" hidden>
+      <p class="m-txt"><span class="spin"></span> <span id="rn-wait-t">等待 WorkBuddy 关闭…</span><br><span class="hint">关闭后会自动继续，不用回来点按钮。</span></p>
+      <div class="m-btns"><button class="btn gray" onclick="runningAnswer('cancel')">取消</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- 手动输入密码（不允许点空白处关闭：后端在等答复） -->
+<div class="mask" id="m-pw">
+  <div class="modal w400">
+    <h3>请输入账号密码</h3>
+    <p class="m-txt" id="pw-reason"></p>
+    <p class="m-txt">账号：<b class="mono" id="pw-phone"></b></p>
+    <div class="pw-row">
+      <input type="password" id="pw-input" placeholder="输入密码" autocomplete="off">
+      <span class="link" id="pw-eye" onclick="togglePw()">显示</span>
+    </div>
+    <div class="hint">密码为手机号后 8 位，例如 12345678。被客服重置过的，以客服告知的为准。</div>
+    <div class="m-btns">
+      <button class="btn gray" onclick="answerPw(false)">取消</button>
+      <button class="btn" onclick="answerPw(true)">登录</button>
+    </div>
+  </div>
+</div>
+
+<!-- 出错（P5，覆盖在当前页上） -->
+<div class="mask" id="m-error">
+  <div class="modal w440">
+    <h3 id="er-title"></h3>
+    <p class="m-txt" id="er-reason"></p>
+    <p class="m-txt er-quota" id="er-quota"></p>
+    <p class="er-detail" id="er-detail"></p>
+    <div class="m-btns spread">
+      <span class="link" onclick="openSupport(true)">联系客服</span>
+      <span class="grow"></span>
+      <span class="link dim" id="er-home" onclick="errHome()">返回首页</span>
+      <button class="btn gray" id="er-btn2" hidden></button>
+      <button class="btn" id="er-btn"></button>
+    </div>
+    <p class="hint er-extra" id="er-extra" hidden>也可以手动下载安装：<span class="link" onclick="openDownload()">打开下载地址</span></p>
+  </div>
+</div>
+
+<!-- 复购后配置体检不一致 -->
+<div class="mask" id="m-update">
+  <div class="modal w400">
+    <h3>客户端配置需要更新</h3>
+    <p class="m-txt" id="up-txt"></p>
+    <div class="m-btns">
+      <button class="btn gray" onclick="closeModal('m-update')">以后再说</button>
+      <button class="btn" onclick="doUpdate()">现在更新</button>
+    </div>
+  </div>
+</div>
+
+<!-- 高级信息（欢迎回来页「更多」） -->
+<div class="mask" id="m-adv">
+  <div class="modal w520">
+    <h3>高级信息</h3>
+    <div class="adv" id="adv-body"></div>
+    <div class="m-btns"><button class="btn gray" onclick="closeModal('m-adv')">关闭</button></div>
+  </div>
+</div>
+<!-- 使用说明 -->
+<div class="mask" id="m-help">
+  <div class="modal w560 scroll" id="help-body">
+    <h3>使用说明</h3>
+    <div class="h-sec">
+      <div class="h-t">3 步上手</div>
+      <ol class="howto sm">
+        <li>粘贴商家发给你的兑换码，填上手机号</li>
+        <li>点「开始配置」，核对手机号后确认</li>
+        <li>等进度走完，点「打开 <span class="cname">WorkBuddy</span>」就能用了</li>
+      </ol>
+    </div>
+    <div class="h-sec">
+      <div class="h-t">常见问题</div>
+      <div class="faq"><b>密码是什么？</b><p>密码是手机号的后 8 位。工具会自动登录，一般不用你输入。</p></div>
+      <div class="faq"><b>提示手机号已注册怎么办？</b><p>说明这个手机号以前注册过。按提示输入密码（手机号后 8 位）即可；如果还登录不上，联系客服重置密码。</p></div>
+      <div class="faq"><b>中途失败了会怎样？</b><p>出错时工具会告诉你额度有没有到账。兑换成功后的任何失败都不会丢额度，按提示点「重新配置」即可，不会再用兑换码。</p></div>
+      <div class="faq"><b>怎么再次充值？</b><p>再打开本工具，在首页粘贴新的兑换码，点「兑换」。几秒就到账，不用重新配置。</p></div>
+      <div class="faq" id="faq-av"><b>被杀毒软件拦截怎么办？</b><p>360、火绒等杀毒软件可能拦截下载或安装。打开杀毒软件的隔离区 / 拦截记录，找到本工具或客户端安装包，点「恢复」并「添加信任」，然后回到工具点「重试安装」。</p></div>
+    </div>
+    <div class="h-sec">
+      <div class="h-t">安全说明</div>
+      <p class="m-txt">工具只连接润物AI 服务器；写入客户端配置前会自动备份原配置；账号密码只保存在你自己的电脑上。</p>
+    </div>
+    <div class="m-btns"><button class="btn gray" onclick="closeHelp()">关闭</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
